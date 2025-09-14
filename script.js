@@ -249,24 +249,30 @@ function openDetailDrum(nama) {
 
   const data = getLaporanHari(currentDateKey).filter(d => d.drum === nama);
 
-  body.innerHTML = data.length > 0
-    ? data.map((d,i)=>`
-      <tr>
-        <td class="border p-2">${i+1}</td>
-        <td class="border p-2">${d.timestamp || "-"}</td>
-        <td class="border p-2">${d.nama || "-"}</td>
-        <td class="border p-2">${d.drum || "-"}</td>
-        <td class="border p-2">${d.suhu || "-"}</td>
-        <td class="border p-2">${d.kelembapan || "-"}</td>
-        <td class="border p-2">${d.gas || "-"}</td>
-        <td class="border p-2">${d.warna || "-"}</td>
-        <td class="border p-2">
-          <button onclick="openHapusLaporanModalDetail('${nama}', ${i})"
-                  class="bg-red-600 text-white px-3 py-1 rounded">Hapus</button>
-        </td>
-      </tr>
-    `).join("")
-    : `<tr><td colspan="9" class="p-4 text-gray-500">Belum ada data</td></tr>`;
+body.innerHTML = data.length > 0
+  ? data.map((d,i)=>{
+      const warnaClass = d.warna==="Belum Siap" ? "text-red-600 font-bold"
+                       : d.warna==="Hampir Siap" ? "text-yellow-600 font-bold"
+                       : "text-green-600 font-bold";
+      return `
+        <tr>
+          <td class="border p-2">${i+1}</td>
+          <td class="border p-2">${d.timestamp || "-"}</td>
+          <td class="border p-2">${d.nama || "-"}</td>
+          <td class="border p-2">${d.drum || "-"}</td>
+          <td class="border p-2">${d.suhu || "-"}</td>
+          <td class="border p-2">${d.kelembapan || "-"}</td>
+          <td class="border p-2">${d.gas || "-"}</td>
+          <td class="border p-2 ${warnaClass}">${d.warna || "-"}</td>
+          <td class="border p-2">
+            <button onclick="openHapusLaporanModalDetail('${nama}', ${i})"
+                    class="bg-red-600 text-white px-3 py-1 rounded">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join("")
+  : `<tr><td colspan="9" class="p-4 text-gray-500">Belum ada data</td></tr>`;
+
 
   openModal("modalDetailDrum");
 }
@@ -519,3 +525,4 @@ function closeWarningModal(){ closeModal('modalWarning'); }
 
 // INIT
 renderStep();
+
