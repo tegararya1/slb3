@@ -96,24 +96,47 @@ function renderStep(){
     `;
   }
 
-  // STEP 3: INPUT THG
-  else if(currentStep === 3){
-    stepContent.innerHTML = `
-      <div class="bg-white p-6 rounded-2xl shadow-md text-center relative">
-        <div class="flex justify-between mb-4">
-          <button onclick="goBackDrum()" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Kembali</button>
-          <button onclick="skipTHG()" class="bg-yellow-500 text-white px-4 py-2 rounded">Lewati</button>
-          <button onclick="nextStepTHG()" class="bg-blue-600 text-white px-6 py-2 rounded-lg">Lanjut</button>
-        </div>
-        <h2 class="text-lg font-semibold mb-4">Input Data THG</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <input id="suhu" type="number" placeholder="Suhu (°C)" class="p-2 border rounded-lg">
-          <input id="kelembapan" type="number" placeholder="Kelembapan (%)" class="p-2 border rounded-lg">
-          <input id="gas" type="number" placeholder="Gas (ppm)" class="p-2 border rounded-lg">
-        </div>
+// STEP 3: INPUT THG
+else if(currentStep === 3){
+  stepContent.innerHTML = `
+    <div class="bg-white p-6 rounded-2xl shadow-md text-center relative">
+      <div class="flex justify-between mb-4">
+        <button onclick="goBackDrum()" class="bg-gray-500 text-white px-6 py-2 rounded-lg">Kembali</button>
+        <button onclick="skipTHG()" class="bg-yellow-500 text-white px-4 py-2 rounded">Lewati</button>
+        <button onclick="nextStepTHG()" class="bg-blue-600 text-white px-6 py-2 rounded-lg">Lanjut</button>
       </div>
-    `;
-  }
+      <h2 class="text-lg font-semibold mb-6">Input Data THG</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card Suhu -->
+        <div class="p-4 rounded-xl shadow-md bg-blue-50 hover:bg-blue-100 transition">
+          <div class="text-4xl mb-2">🌡️</div>
+          <p class="font-semibold mb-2">Suhu (°C)</p>
+          <input id="suhu" type="number" placeholder="contoh: 30" 
+                 class="w-full p-2 border rounded-lg text-center">
+        </div>
+
+        <!-- Card Kelembapan -->
+        <div class="p-4 rounded-xl shadow-md bg-green-50 hover:bg-green-100 transition">
+          <div class="text-4xl mb-2">💧</div>
+          <p class="font-semibold mb-2">Kelembapan (%)</p>
+          <input id="kelembapan" type="number" placeholder="contoh: 60" 
+                 class="w-full p-2 border rounded-lg text-center">
+        </div>
+
+        <!-- Card Gas -->
+        <div class="p-4 rounded-xl shadow-md bg-yellow-50 hover:bg-yellow-100 transition">
+          <div class="text-4xl mb-2">🌫️</div>
+          <p class="font-semibold mb-2">Gas (ppm)</p>
+          <input id="gas" type="number" placeholder="contoh: 100" 
+                 class="w-full p-2 border rounded-lg text-center">
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
 
   // STEP 4: PILIH WARNA
   else if(currentStep === 4){
@@ -525,4 +548,5 @@ function closeWarningModal(){ closeModal('modalWarning'); }
 
 // INIT
 renderStep();
+
 
